@@ -1,0 +1,21 @@
+{
+	"luci-app-xlnetacc": {
+		"description": "Grant access to XLNetAcc settings, status and control",
+		"read": {
+			"ubus": {
+				"luci.xlnetacc": [ "status", "read_log" ],
+				"luci-rpc": [ "getBoardJSON", "getHostHints", "getNetworkDevices", "getWirelessDevices" ],
+				"network": [ "get_proto_handlers" ],
+				"network.device": [ "status" ],
+				"network.interface": [ "dump" ]
+			},
+			"uci": [ "xlnetacc", "network", "wireless", "luci" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.xlnetacc": [ "apply", "login", "logout" ]
+			},
+			"uci": [ "xlnetacc" ]
+		}
+	}
+}

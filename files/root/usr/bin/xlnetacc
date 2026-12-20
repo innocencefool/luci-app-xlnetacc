@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/ucode -L /usr/share/ucode/xlnetacc /usr/share/ucode/xlnetacc/cli.uc "$@"

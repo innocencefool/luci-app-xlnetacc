@@ -1,0 +1,230 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "XLNetAcc"
+msgstr "迅雷快鸟"
+
+msgid "XLNetAcc brings Thunder Kuaoniao broadband speed-up to OpenWrt. It uses the current speedup.xunlei.com API and automatically renews its one-hour speed-up lease."
+msgstr "迅雷快鸟为 OpenWrt 提供迅雷快鸟宽带提速。本插件使用当前 speedup.xunlei.com 接口，并在 1 小时提速租约到期后自动续期。"
+
+msgid "General Settings"
+msgstr "基本设置"
+
+msgid "Running Status"
+msgstr "运行状态"
+
+msgid "Service Log"
+msgstr "服务日志"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Start the background service on boot and apply the speed-up automatically."
+msgstr "开机时启动后台服务，并自动执行提速。"
+
+msgid "Xunlei account"
+msgstr "迅雷账号"
+
+msgid "Email address, phone number or Xunlei account name used on the official website."
+msgstr "用于登录迅雷官网的邮箱、手机号或迅雷账号。"
+
+msgid "Xunlei password"
+msgstr "迅雷密码"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "WAN interface"
+msgstr "出口接口"
+
+msgid "Logical network interface whose IPv4 address and route are used for speed-up requests."
+msgstr "用于发起提速请求的 WAN 逻辑接口，请选择实际拨号或上网接口。"
+
+msgid "Status check interval"
+msgstr "状态检查间隔"
+
+msgid "The speed-up lease is valid for one hour. The daemon checks the actual status at this interval and re-opens speed-up after a lease expires."
+msgstr "提速租约有效期为 1 小时。守护进程按此间隔检查实际状态，并在租约到期后自动重新发起提速。"
+
+msgid "minutes"
+msgstr "分钟"
+
+msgid "HTTP request timeout"
+msgstr "请求超时"
+
+msgid "Maximum time in seconds for a single HTTP request to the Xunlei API."
+msgstr "单次访问迅雷 API 的最大等待时间。"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "Enable logging"
+msgstr "启用日志"
+
+msgid "Store diagnostic messages in /var/log/xlnetacc.log."
+msgstr "将运行诊断信息保存到 /var/log/xlnetacc.log。"
+
+msgid "Enable verbose logging"
+msgstr "启用详细日志"
+
+msgid "Include additional debugging messages in the client log."
+msgstr "在日志中记录额外的调试信息。"
+
+msgid "Starting"
+msgstr "启动中"
+
+msgid "Waiting for network"
+msgstr "等待网络就绪"
+
+msgid "Signing in"
+msgstr "正在登录"
+
+msgid "Speed-up active"
+msgstr "已提速"
+
+msgid "Not active"
+msgstr "未提速"
+
+msgid "Opening speed-up"
+msgstr "正在发起提速"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Idle"
+msgstr "空闲"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Login failed"
+msgstr "登录失败"
+
+msgid "Verification required"
+msgstr "需要验证"
+
+msgid "Active"
+msgstr "已生效"
+
+msgid "Opening"
+msgstr "正在开启"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Not eligible"
+msgstr "不符合提速条件"
+
+msgid "Up"
+msgstr "上行"
+
+msgid "Collecting data..."
+msgstr "正在获取数据..."
+
+msgid "Login and enable"
+msgstr "登录并启用"
+
+msgid "Logout and stop"
+msgstr "注销并停止"
+
+msgid "Service"
+msgstr "服务"
+
+msgid "Phase"
+msgstr "当前阶段"
+
+msgid "Login status"
+msgstr "登录状态"
+
+msgid "Membership"
+msgstr "会员信息"
+
+msgid "Speed-up status"
+msgstr "提速状态"
+
+msgid "Bandwidth"
+msgstr "带宽"
+
+msgid "Bound broadband"
+msgstr "绑定宽带"
+
+msgid "Last update"
+msgstr "最后更新"
+
+msgid "Last error"
+msgstr "最近错误"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Open verification page"
+msgstr "打开验证页面"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Kuaoniao VIP"
+msgstr "快鸟会员"
+
+msgid "Kuaoniao VIP (expired)"
+msgstr "快鸟会员（已过期）"
+
+msgid "Expires"
+msgstr "到期时间"
+
+msgid "No valid Kuaoniao VIP"
+msgstr "无有效快鸟会员"
+
+msgid "Bound"
+msgstr "绑定"
+
+msgid "Current"
+msgstr "当前"
+
+msgid "Mismatch"
+msgstr "不一致"
+
+msgid "Interactive verification is required. Open the verification page, then retry after saving."
+msgstr "需要完成交互式验证，请打开验证页面，保存后重试。"
+
+msgid "No log data."
+msgstr "暂无日志数据。"
+
+msgid "Unable to read log data."
+msgstr "读取日志失败。"
+
+msgid "Failed to read status"
+msgstr "获取状态失败"
+
+msgid "Please fill in the Xunlei account and password first."
+msgstr "请先填写迅雷账号和密码。"
+
+msgid "Signing in..."
+msgstr "正在登录..."
+
+msgid "Login succeeded; the service is starting."
+msgstr "登录成功，服务正在启动。"
+
+msgid "unknown error"
+msgstr "未知错误"
+
+msgid "Stop speed-up, log out, and disable the service?"
+msgstr "确定停止提速、注销账号并禁用服务吗？"
+
+msgid "Stopping service and logging out..."
+msgstr "正在停止服务并注销..."
+
+msgid "Logged out, but closing speed-up failed:"
+msgstr "已注销，但关闭提速失败："
+
+msgid "Logged out and stopped."
+msgstr "已注销并停止服务。"
+
+msgid "Logout failed"
+msgstr "注销失败"

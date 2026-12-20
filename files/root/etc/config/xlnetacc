@@ -1,5 +1,7 @@
-
 config general 'general'
 	option enabled '0'
 	option network 'wan'
-
+	option keepalive '5'
+	option timeout '20'
+	option logging '1'
+	option verbose '0'

@@ -1,2 +1,15 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto detect text files and keep LF line endings on every platform
+* text=auto eol=lf
+*.sh text eol=lf
+*.uc text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.po text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+files/root/etc/init.d/* text eol=lf
+files/root/etc/hotplug.d/iface/* text eol=lf
+files/root/etc/config/* text eol=lf
+files/root/usr/bin/* text eol=lf
+*.lmo binary
+*.apk binary

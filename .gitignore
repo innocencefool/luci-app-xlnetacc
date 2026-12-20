@@ -1,0 +1,5 @@
+.research/
+tests/__pycache__/
+tools/po2lmo/src/po2lmo
+*.o
+*.pyc
