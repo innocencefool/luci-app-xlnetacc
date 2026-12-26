@@ -1,4 +1,4 @@
-# luci-app-xlnetacc（v2.0.0）
+# luci-app-xlnetacc（v2.0.1）
 
 OpenWrt / LuCI 的迅雷快鸟（XLNetAcc）宽带提速客户端，2.0 重构版。
 
@@ -8,6 +8,12 @@ OpenWrt / LuCI 的迅雷快鸟（XLNetAcc）宽带提速客户端，2.0 重构�
 - **纯下载提速**：新 API 没有上行加速控制，也不提供网页端的“提速带宽”等控制；旧的 `down_acc` / `up_acc` / `relogin` 配置已不再使用。
 
 > 上游项目：[sensec/luci-app-xlnetacc](https://github.com/sensec/luci-app-xlnetacc)。本版本经过 2026-12 的实际账号 API 验证与本地 mock 回归测试；迅雷接口并非公开稳定 API，未来如再变更可能需要适配。
+
+### v2.0.1（2026-12-26）
+
+- 修复守护进程 `get_wan_ip()` 每个周期新建 ubus 连接但未释放的问题。该泄漏在连续运行数天后会耗尽 ubusd 的连接/文件描述符上限，导致 LuCI 登录页出现 `left-hand side expression is null` 或 `Failed to connect to ubus` 错误；同时守护进程也会因拿不到 WAN IP 而停在 `waiting_network`。
+- 现在每次读取 WAN 状态后（包括错误路径）都会显式调用 `disconnect()`，并在 `tests/integration.sh` 增加连接配平回归断言（`open` 次数必须等于 `close` 次数）。
+- 已在真实 AX3000T 上复现、热修复并验证：修复后守护进程 FD 稳定在 8 个，ubusd 回到 27 个，LuCI 登录页恢复，提速重新进入 `active`（100 → 500 Mbps）。
 
 ## 功能
 
@@ -30,12 +36,12 @@ OpenWrt / LuCI 的迅雷快鸟（XLNetAcc）宽带提速客户端，2.0 重构�
 
 ### 使用仓库提供的 APK
 
-`dist/luci-app-xlnetacc-2.0.0-r1.apk` 是用 OpenWrt SDK 25.12.6 构建的本地未签名包，`PKGARCH=all`；同目录 `SHA256SUMS` 为其校验值：
+`dist/luci-app-xlnetacc-2.0.1-r1.apk` 是用 OpenWrt SDK 25.12.6 构建的本地未签名包，`PKGARCH=all`；同目录 `SHA256SUMS` 为其校验值：
 
 ```sh
-scp dist/luci-app-xlnetacc-2.0.0-r1.apk root@192.168.1.1:/tmp/
+scp dist/luci-app-xlnetacc-2.0.1-r1.apk root@192.168.1.1:/tmp/
 ssh root@192.168.1.1
-apk add --allow-untrusted /tmp/luci-app-xlnetacc-2.0.0-r1.apk
+apk add --allow-untrusted /tmp/luci-app-xlnetacc-2.0.1-r1.apk
 ```
 
 如果路由器已配置官方/自定义软件源，也可以把 APK 放入软件源后执行 `apk update && apk add luci-app-xlnetacc`。
@@ -67,7 +73,7 @@ git clone https://github.com/sensec/luci-app-xlnetacc.git package/luci-app-xlnet
 echo 'CONFIG_PACKAGE_luci-app-xlnetacc=m' >> .config
 make defconfig
 make package/luci-app-xlnetacc/compile V=s -j$(nproc)
-# 产物: bin/packages/x86_64/base/luci-app-xlnetacc-2.0.0-r1.apk
+# 产物: bin/packages/x86_64/base/luci-app-xlnetacc-2.0.1-r1.apk
 ```
 
 在完整固件源码中放到 `package/luci-app-xlnetacc`，`make menuconfig` 选择 **LuCI → Applications → luci-app-xlnetacc**，再执行 `make` 即可。也可以把本仓库加入自定义 feed。
@@ -193,7 +199,7 @@ UCODE=/opt/ucode-src/build-host/ucode bash tests/run.sh
 ### 本次重构的验证记录（2026-12）
 
 - SDK 25.12.6 编译 APK 成功（产物见 `dist/`）；解包检查了 20 个文件及权限（init/hotplug/CLI 为 0755，`/etc/config/xlnetacc` 与会话文件为 0600）。
-- 主机测试：`tests/unit.uc` 49 项通过；`tests/integration.sh` 6 个阶段全部通过。
+- 主机测试：`tests/unit.uc` 49 项通过；`tests/integration.sh` 6 个阶段全部通过（v2.0.1 起另含 ubus 连接 `open`/`close` 配平断言）。
 - 实际 API 验证：新链路登录、PKCE 授权、提速打开（100 → 500 Mbps）、SIGTERM 优雅关闭、关闭后远端 `is_speedup=false`、token refresh 轮换均验证通过；验证结束账号保持关闭。
 - OpenWrt 25.12.6 实机验证：用 ImageBuilder 构建含 `luci` + 本包的 x86_64 ext4 镜像并在 QEMU 启动；`ubus -v list luci.xlnetacc` 列出全部方法；经 `rpcd -> CLI -> procd -> daemon` 完成真实登录并进入 `active`；LuCI HTTP 登录、菜单接口（含本应用）、`/admin/services/xlnetacc` 路由和 Chrome/Playwright 浏览器渲染（状态、带宽、按钮、日志）均通过；`rpcd logout` 后会话删除、`enabled=0`、守护进程停止且远端 `is_speedup=false`。
 - 真实硬件验证：在 AX3000T（OpenWrt 25.12.6，aarch64）上通过 SSH 安装本仓库 `dist/` APK；`rpcd login` 经 `wan`（PPPoE，`61.170.239.237`）登录成功，守护进程将提速从 100 Mbps 开启到 500 Mbps；`rpcd apply` 重启守护进程后恢复 `active`；LuCI 页面在已登录的 Chrome 中正常渲染（中文界面、状态、带宽、日志）；配置文件与会话文件权限均为 `0600`。实机验证后服务保持启用并处于提速状态。

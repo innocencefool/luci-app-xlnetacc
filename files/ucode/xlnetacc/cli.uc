@@ -11,7 +11,7 @@ import {
 	as_string, current_pid, parse_bool, parse_uint, trim
 } from 'util';
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 
 function defaults() {
 	return {
@@ -58,29 +58,47 @@ function load_config() {
 }
 
 function get_wan_ip(network) {
+	let conn = null;
+	let address = '';
+
 	try {
-		let conn = connect();
+		conn = connect();
 		let status = conn.call('network.interface.' + network, 'status');
 
-		if (type(status) != 'object')
-			return '';
+		if (type(status) == 'object') {
+			let addresses = status['ipv4-address'];
 
-		let addresses = status['ipv4-address'];
+			if (type(addresses) == 'array') {
+				for (let i = 0; i < length(addresses); i++) {
+					let item = addresses[i];
 
-		if (type(addresses) == 'array') {
-			for (let i = 0; i < length(addresses); i++) {
-				let item = addresses[i];
-
-				if (type(item) == 'object' && type(item.address) == 'string' &&
-				    item.address != '' && item.address != '0.0.0.0')
-					return item.address;
+					if (type(item) == 'object' && type(item.address) == 'string' &&
+					    item.address != '' && item.address != '0.0.0.0') {
+						address = item.address;
+						break;
+					}
+				}
 			}
 		}
 	}
 	catch (e) {
 	}
 
-	return '';
+	/*
+	 * Each connect() consumes one ubusd client slot. Always release it,
+	 * including on error paths, otherwise a long-running daemon leaks one
+	 * descriptor per cycle until ubusd cannot accept new clients (LuCI then
+	 * fails with "Failed to connect to ubus" / a render exception).
+	 */
+	if (conn != null) {
+		try {
+			conn.disconnect();
+		}
+		catch (e) {
+		}
+	}
+
+	return address;
 }
 
 function emit(value) {

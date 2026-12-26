@@ -64,6 +64,7 @@ export XLNETACC_SESSION_FILE="$TMP/session.json"
 export XLNETACC_LOG_FILE="$TMP/xlnetacc.log"
 export XLNETACC_XLUSER_BASE="http://127.0.0.1:$PORT"
 export XLNETACC_SPEEDUP_BASE="http://127.0.0.1:$PORT"
+export XLNETACC_TEST_UBUS_TRACK="$TMP/ubus-connections.log"
 
 python3 - "$TMP/config.json" <<'PY'
 import json, sys
@@ -294,6 +295,18 @@ out = json.load(open(sys.argv[1]))
 assert out.get("ok") is False, out
 assert "账号或密码错误" in out.get("error", ""), out
 print("  error handling checks passed")
+PY
+
+# Regression check for the ubus connection leak fixed in v2.0.1: every
+# connect() issued by the CLI/daemon must be paired with disconnect().
+python3 - "$XLNETACC_TEST_UBUS_TRACK" <<'PY'
+import sys
+events = open(sys.argv[1]).read().split()
+opened = events.count("open")
+closed = events.count("close")
+assert opened > 0, "expected ubus connections to be exercised"
+assert opened == closed, f"ubus connection leak: {opened} opened, {closed} closed"
+print(f"  ubus connection balance OK ({opened} opened / {closed} closed)")
 PY
 
 echo "ALL INTEGRATION TESTS PASSED"
